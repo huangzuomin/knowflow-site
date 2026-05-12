@@ -35,13 +35,13 @@ if (!reduce) {
     (element) => {
       animate(
         element.querySelectorAll(".eyebrow, h1, .lead, .hero-actions"),
-        { opacity: [0, 1], y: [38, 0] },
+        { y: [22, 0], filter: ["blur(8px)", "blur(0px)"] },
         { duration: 0.9, delay: stagger(0.12), easing: [0.22, 1, 0.36, 1] },
       );
 
       animate(
         element.querySelectorAll(".flow-node"),
-        { opacity: [0, 1], x: [24, 0] },
+        { x: [20, 0] },
         { duration: 0.72, delay: stagger(0.1, { start: 0.32 }), easing: [0.22, 1, 0.36, 1] },
       );
     },
@@ -53,7 +53,7 @@ if (!reduce) {
     (element) => {
       animate(
         element,
-        { opacity: [0, 1], y: [34, 0] },
+        { y: [24, 0], filter: ["blur(6px)", "blur(0px)"] },
         { duration: 0.82, easing: [0.22, 1, 0.36, 1] },
       );
     },
@@ -65,7 +65,7 @@ if (!reduce) {
     (element) => {
       animate(
         element.querySelectorAll(".chain-item"),
-        { opacity: [0, 1], y: [26, 0] },
+        { y: [22, 0] },
         { duration: 0.62, delay: stagger(0.08), easing: [0.22, 1, 0.36, 1] },
       );
     },

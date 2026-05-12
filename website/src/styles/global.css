@@ -44,18 +44,10 @@ button, input, textarea { font: inherit; }
   pointer-events: none;
 }
 
-.motion-ready [data-reveal] {
-  opacity: 0;
-  transform: translate3d(0, 34px, 0);
-}
-
+[data-reveal],
+.motion-ready [data-reveal],
 .motion-ready .flow-node {
-  opacity: 0;
-  transform: translate3d(18px, 0, 0);
-}
-
-.motion-ready .line-progress {
-  transform: scaleX(0);
+  opacity: 1 !important;
 }
 
 .site-shell { overflow: clip; }
@@ -601,9 +593,6 @@ h1, h2, h3, p { margin: 0; }
     transition-duration: .01ms !important;
   }
 
-  .motion-ready [data-reveal],
-  .motion-ready .flow-node {
-    opacity: 1;
-    transform: none;
-  }
+  [data-reveal],
+  .flow-node { transform: none !important; }
 }
