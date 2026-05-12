@@ -1,0 +1,51 @@
+---
+import { Archive, ClipboardList, FileSearch, FileText, ListChecks, ShieldAlert } from "lucide-astro";
+import SectionHead from "./SectionHead.astro";
+
+const rows = [
+  ["知识库管家检索资料", "生成材料包、证据包和缺口报告。"],
+  ["政务写作 Skill 判断文种", "识别目的、读者、行文方向和风险等级。"],
+  ["生成草案包", "正文草稿、证据使用说明、审稿报告、待确认事项和归档建议一起输出。"],
+  ["导出与回交", "导出 Word 或 Markdown，再由知识库管家沉淀成稿、口径和错情。"],
+];
+
+const docs = [
+  [ClipboardList, "01-task-brief", "任务简报"],
+  [FileSearch, "02-evidence-use-note", "证据说明"],
+  [FileText, "03-draft", "正文草稿"],
+  [ShieldAlert, "04-review-report", "审稿报告"],
+  [ListChecks, "05-pending-confirmation", "待确认"],
+  [Archive, "06-archive-suggestion", "归档建议"],
+];
+---
+
+<section id="writing">
+  <div class="wrap">
+    <SectionHead
+      num="06 · Government Writing Skill"
+      title="把知识库里的材料，生成可审、可改、可追溯的机关材料草案包。"
+      lead="政务写作 Skill 面向报告、请示、通知、纪要、简报、专报、讲话稿、工作方案等正式材料场景，完成文种判断、证据约束、草稿生成、审稿提示和 Word 导出。"
+    />
+    <div class="two-col">
+      <div class="workflow">
+        {rows.map(([title, text]) => (
+          <div class="workflow-row" data-reveal>
+            <div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+      <div class="draft-pack" data-reveal>
+        {docs.map(([Icon, title, label]) => (
+          <div class="doc-line">
+            <Icon />
+            <strong>{title}</strong>
+            <span>{label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

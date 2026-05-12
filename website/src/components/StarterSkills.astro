@@ -1,0 +1,29 @@
+---
+import SectionHead from "./SectionHead.astro";
+
+const skills = [
+  "知识库管家 Skill",
+  "政务写作 Skill",
+  "专题调研 Skill",
+  "随手记 Skill",
+  "会议纪要 Skill",
+  "定时简报 Skill",
+  "证据收集 Skill",
+  "材料包组装 Skill",
+  "健康检查 Skill",
+  "项目复盘 Skill",
+];
+---
+
+<section>
+  <div class="wrap">
+    <SectionHead
+      num="08 · Starter Skills"
+      title="从这些 Skill 开始。"
+      lead="先跑通一个真实任务，再让第二次任务变快。KnowFlow 的价值不在一次性配置完成，而在持续沉淀。"
+    />
+    <div class="tag-wall" data-reveal>
+      {skills.map((skill) => <span class="tag">{skill}</span>)}
+    </div>
+  </div>
+</section>

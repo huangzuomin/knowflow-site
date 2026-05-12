@@ -1,0 +1,87 @@
+---
+import { Github } from "lucide-astro";
+import SectionHead from "./SectionHead.astro";
+import { githubLinks } from "../data/links";
+---
+
+<section id="github-projects">
+  <div class="wrap">
+    <SectionHead
+      num="11 · GitHub Projects"
+      title="两个项目，一套工作流。"
+      lead="知识库管家负责沉淀材料和来源，政务写作 Skill 负责把材料转成可审、可追溯的机关材料草案包。"
+    />
+    <div class="github-grid">
+      {githubLinks.map((item) => (
+        <a class="github-card" href={item.href} target="_blank" rel="noreferrer" data-reveal>
+          <Github />
+          <span>{item.label}</span>
+          <small>{item.href.replace("https://github.com/", "")}</small>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .github-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    border: 1px solid var(--line);
+    background: var(--line);
+  }
+
+  .github-card {
+    min-height: 210px;
+    display: grid;
+    align-content: space-between;
+    padding: 30px;
+    background: var(--paper);
+    transition: background .25s ease, color .25s ease;
+  }
+
+  .github-card:hover {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .github-card :global(svg) {
+    width: 26px;
+    height: 26px;
+    color: var(--accent);
+  }
+
+  .github-card:hover :global(svg) {
+    color: var(--paper);
+  }
+
+  .github-card span {
+    display: block;
+    margin-top: 42px;
+    font-family: var(--serif);
+    font-size: clamp(28px, 3vw, 42px);
+    font-weight: 700;
+    line-height: 1.12;
+  }
+
+  .github-card small {
+    display: block;
+    margin-top: 14px;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .08em;
+    overflow-wrap: anywhere;
+  }
+
+  .github-card:hover small {
+    color: var(--muted-dark);
+  }
+
+  @media (max-width: 700px) {
+    .github-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

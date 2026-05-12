@@ -1,0 +1,55 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import Boundary from "@components/Boundary.astro";
+import FinalStatement from "@components/FinalStatement.astro";
+import GovernmentWriting from "@components/GovernmentWriting.astro";
+import GithubProjects from "@components/GithubProjects.astro";
+import Hero from "@components/Hero.astro";
+import KnowledgeSteward from "@components/KnowledgeSteward.astro";
+import ProblemEssay from "@components/ProblemEssay.astro";
+import QuickStart from "@components/QuickStart.astro";
+import RealTaskCase from "@components/RealTaskCase.astro";
+import SiteFooter from "@components/SiteFooter.astro";
+import SiteNav from "@components/SiteNav.astro";
+import StarterSkills from "@components/StarterSkills.astro";
+import StatementSection from "@components/StatementSection.astro";
+import SystemChain from "@components/SystemChain.astro";
+import ThreeUnits from "@components/ThreeUnits.astro";
+---
+
+<BaseLayout
+  title="KnowFlow 知流 · AI 知识工作流框架"
+  description="KnowFlow 知流是一个开源 AI 知识工作流框架，连接本地知识库、Agent Skills 与真实工作任务。"
+>
+  <div class="grain" aria-hidden="true"></div>
+  <SiteNav />
+  <main class="site-shell">
+    <Hero />
+    <StatementSection
+      id="problem"
+      eyebrow="01 · The Problem"
+      title={"你已经拥有很多资料。<br>但它们大多数没有进入工作。"}
+      lead="政策文件、会议纪要、调研材料、网页收藏、历史稿件和项目文档都在，但每次写汇报、做调研、起草方案，仍然像重新开始。"
+    />
+    <ProblemEssay />
+    <StatementSection
+      eyebrow="02 · Core Judgment"
+      title="AI 时代，真正值得沉淀的不是提示词，而是工作流。"
+      lead="提示词是一次性技巧。Skill 是可复用能力。Workflow 是可以生长的系统。"
+    />
+    <SystemChain />
+    <ThreeUnits />
+    <KnowledgeSteward />
+    <GovernmentWriting />
+    <RealTaskCase />
+    <StarterSkills />
+    <GithubProjects />
+    <Boundary />
+    <QuickStart />
+    <FinalStatement />
+  </main>
+  <SiteFooter />
+  <script>
+    import "../scripts/motion-enhance";
+  </script>
+</BaseLayout>

@@ -1,0 +1,28 @@
+---
+import SectionHead from "./SectionHead.astro";
+
+const steps = [
+  ["准备本地知识库", "Obsidian、Markdown 文件或本地项目资料都可以成为起点。"],
+  ["安装 Starter Skills", "从知识管家、政务写作、专题调研等基础 Skill 开始。"],
+  ["运行真实任务", "完成一次从资料调用到结果输出的完整流程。"],
+];
+---
+
+<section id="start">
+  <div class="wrap">
+    <SectionHead
+      num="10 · Quick Start"
+      title="从一个知识库和一个 Skill 开始。"
+      lead="你不需要一次搭建完整系统。先准备一个本地知识库，选择一个真实任务，运行一个 Skill。"
+    />
+    <div class="quick-start">
+      {steps.map(([title, text], index) => (
+        <div class="start-card" data-reveal>
+          <span class="num">{String(index + 1).padStart(2, "0")}</span>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

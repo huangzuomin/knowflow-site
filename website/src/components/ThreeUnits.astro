@@ -1,0 +1,30 @@
+---
+import SectionHead from "./SectionHead.astro";
+
+const units = [
+  ["Knowledge Base", "保存的不是“资料”，而是未来工作可以调用的上下文。"],
+  ["Agent Skills", "不是提示词，而是定义任务边界、处理步骤和质量标准的工作说明书。"],
+  ["Workflow", "把多个 Skill 组织起来，形成完整任务链路。"],
+];
+---
+
+<section>
+  <div class="wrap">
+    <SectionHead
+      num="04 · Three Units"
+      title="三种基本单元，组成一套工作系统。"
+      lead="知识库提供上下文，Skill 提供能力，Workflow 提供秩序。"
+    />
+    <div class="three-units">
+      {units.map(([title, text], index) => (
+        <div class="unit" data-reveal>
+          <div>
+            <div class="big">{String(index + 1).padStart(2, "0")}</div>
+            <h3>{title}</h3>
+          </div>
+          <p>{text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

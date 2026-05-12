@@ -1,0 +1,30 @@
+---
+import SectionHead from "./SectionHead.astro";
+
+const input = ["中心工作安排", "部门近期重点项目", "历史汇报材料", "调研现场记录", "相关政策文件"];
+const workflow = ["识别汇报对象和调研场景", "提取重点工作与关键数据", "调用历史材料和固定表述", "生成汇报结构并起草正文", "进行格式、语气和事实校验"];
+---
+
+<section>
+  <div class="wrap">
+    <SectionHead
+      num="07 · Real Task"
+      title="从一堆材料，到一份可交付文本。"
+      lead="以“从调研资料生成总体工作情况汇报”为例，AI 不被放在最后写稿，而是进入整个材料生产过程。"
+    />
+    <div class="case-grid">
+      <div class="case-col" data-reveal>
+        <h3>Input</h3>
+        <ul>{input.map((item) => <li>{item}</li>)}</ul>
+      </div>
+      <div class="case-col" data-reveal>
+        <h3>KnowFlow Workflow</h3>
+        <ul>{workflow.map((item) => <li>{item}</li>)}</ul>
+      </div>
+      <div class="case-col" data-reveal>
+        <h3>Output</h3>
+        <p>一份结构完整、口径稳定、可继续修改的总体工作情况汇报草案，以及可供审稿的证据说明与待确认清单。</p>
+      </div>
+    </div>
+  </div>
+</section>

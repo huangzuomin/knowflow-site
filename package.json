@@ -1,0 +1,10 @@
+{
+  "name": "knowflow-root",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix website run build",
+    "dev": "npm --prefix website run dev",
+    "preview": "npm --prefix website run preview"
+  }
+}

@@ -1,0 +1,128 @@
+---
+import { BookOpen, Network } from "lucide-astro";
+---
+
+<section id="top" class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow" data-reveal>Open-source AI Knowledge Workflow Framework</p>
+      <h1 data-reveal>让知识<br />开始工作。</h1>
+      <p class="lead" data-reveal>
+        KnowFlow 把本地资料、Agent Skills 和真实任务连接成一套可运行的工作流。
+      </p>
+      <div class="hero-actions" data-reveal>
+        <a class="button primary" href="#problem"><BookOpen />开始阅读</a>
+        <a class="button secondary" href="#steward"><Network />看知识库管家</a>
+      </div>
+    </div>
+
+    <aside class="flow-spine" aria-label="KnowFlow 流程">
+      <div class="flow-node" data-reveal>Collect<strong>资料</strong></div>
+      <div class="flow-node" data-reveal>Shape<strong>知识</strong></div>
+      <div class="flow-node" data-reveal>Run<strong>工作流</strong></div>
+      <div class="flow-node" data-reveal>Ship<strong>交付</strong></div>
+    </aside>
+  </div>
+</section>
+
+<style>
+  .hero {
+    min-height: 100svh;
+    display: grid;
+    align-items: center;
+    padding-top: 116px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: clamp(36px, 7vw, 92px);
+    align-items: center;
+  }
+
+  h1 {
+    max-width: 860px;
+    font-family: var(--serif);
+    font-size: clamp(52px, 8vw, 116px);
+    font-weight: 900;
+    line-height: .98;
+    overflow-wrap: anywhere;
+  }
+
+  .lead {
+    max-width: 760px;
+    margin-top: 28px;
+    color: #343330;
+    font-family: var(--serif);
+    font-size: clamp(19px, 2vw, 28px);
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 38px;
+  }
+
+  .flow-spine {
+    min-height: 550px;
+    border-left: 1px solid var(--line);
+    padding-left: 26px;
+    display: grid;
+    align-content: center;
+    gap: 20px;
+  }
+
+  .flow-node {
+    position: relative;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .flow-node::before {
+    content: "";
+    position: absolute;
+    left: -31px;
+    top: .45em;
+    width: 9px;
+    height: 9px;
+    background: var(--paper);
+    border: 1px solid var(--ink);
+  }
+
+  .flow-node strong {
+    display: block;
+    margin-top: 7px;
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--ink);
+  }
+
+  @media (max-width: 940px) {
+    .hero-grid { grid-template-columns: 1fr; }
+    .flow-spine { min-height: auto; }
+    h1 { font-size: clamp(38px, 9.8vw, 50px); line-height: 1.08; }
+  }
+
+  @media (max-width: 560px) {
+    .hero { padding-top: 96px; }
+    .lead {
+      max-width: min(100%, 320px);
+      font-size: 16px;
+      line-height: 1.65;
+      word-break: break-all;
+    }
+    .hero-actions {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+</style>

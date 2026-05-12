@@ -1,0 +1,32 @@
+---
+import SectionHead from "./SectionHead.astro";
+
+const items = [
+  ["真实任务", "不是抽象聊天，而是明确交付。"],
+  ["输入资料", "来自本地知识库、项目文件和历史材料。"],
+  ["调用知识", "让资料成为稳定上下文。"],
+  ["运行 Skill", "用可复用能力单元处理任务。"],
+  ["生成结果", "输出文档、简报、报告或任务清单。"],
+  ["质量检查", "检查格式、事实、口径和完整性。"],
+  ["版本迭代", "把结果沉淀回下一次工作。"],
+];
+---
+
+<section id="system">
+  <div class="wrap">
+    <SectionHead
+      num="03 · System Chain"
+      title="KnowFlow 从真实任务出发。"
+      lead="一个真实的知识工作任务，不是一句提示词能完成的。它需要理解任务、调取资料、组织结构、生成结果、检查质量，并让每一次任务成为下一次能力升级。"
+    />
+    <div class="system-chain">
+      {items.map(([title, text], index) => (
+        <div class="chain-item" data-reveal>
+          <span class="num">{String(index + 1).padStart(2, "0")}</span>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

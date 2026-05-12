@@ -1,0 +1,18 @@
+---
+interface Props {
+  id?: string;
+  eyebrow: string;
+  title: string;
+  lead: string;
+}
+
+const { id, eyebrow, title, lead } = Astro.props;
+---
+
+<section id={id} class="statement dark">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>{eyebrow}</p>
+    <h2 data-reveal set:html={title}></h2>
+    <p class="section-lead" data-reveal>{lead}</p>
+  </div>
+</section>

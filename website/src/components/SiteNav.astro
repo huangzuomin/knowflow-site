@@ -1,0 +1,123 @@
+---
+import { ArrowRight } from "lucide-astro";
+---
+
+<nav class="nav" aria-label="主导航">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="KnowFlow 首页">
+      <span class="mark" aria-hidden="true"></span>
+      <span>KnowFlow 知流</span>
+    </a>
+    <div class="nav-links">
+      <a href="#problem">问题</a>
+      <a href="#system">系统</a>
+      <a href="#steward">知识库管家</a>
+      <a href="#writing">政务写作</a>
+      <a href="#github-projects">GitHub</a>
+      <a href="#boundary">边界</a>
+    </div>
+    <a class="nav-cta" href="#start"><ArrowRight />快速开始</a>
+  </div>
+</nav>
+
+<style>
+  .nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    display: flex;
+    justify-content: center;
+    padding: 18px 24px;
+    pointer-events: none;
+  }
+
+  .nav-inner {
+    width: min(var(--max), 100%);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 12px 16px;
+    border: 1px solid rgba(11, 12, 13, .14);
+    background: rgba(243, 240, 232, .82);
+    backdrop-filter: blur(18px);
+    pointer-events: auto;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: max-content;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+
+  .mark {
+    width: 22px;
+    height: 22px;
+    border: 1px solid currentColor;
+    display: grid;
+    place-items: center;
+    color: var(--accent);
+  }
+
+  .mark::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    background:
+      linear-gradient(90deg, currentColor 1px, transparent 1px) 0 0 / 5px 5px,
+      linear-gradient(currentColor 1px, transparent 1px) 0 0 / 5px 5px;
+    border: 1px solid currentColor;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    color: var(--muted);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .nav-links a {
+    border-bottom: 1px solid transparent;
+    transition: color .25s ease, border-color .25s ease;
+  }
+
+  .nav-links a:hover {
+    color: var(--ink);
+    border-color: currentColor;
+  }
+
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 12px;
+    color: var(--paper);
+    background: var(--ink);
+    font-size: 13px;
+  }
+
+  .nav-cta :global(svg) {
+    width: 17px;
+    height: 17px;
+  }
+
+  @media (max-width: 940px) {
+    .nav-links { display: none; }
+  }
+
+  @media (max-width: 560px) {
+    .nav { padding: 12px; }
+    .brand { font-size: 11px; }
+    .nav-cta { display: none; }
+  }
+</style>

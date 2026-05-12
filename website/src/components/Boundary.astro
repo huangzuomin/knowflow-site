@@ -1,0 +1,30 @@
+---
+import SectionHead from "./SectionHead.astro";
+
+const risks = [
+  ["S0", "阻断风险", "报告夹带请示、核心数据无来源、公开属性与保密要求冲突时，不应进入正式成稿。"],
+  ["S1", "人工确认", "涉及政策依据、机构名称、会议结论、领导表态和统计口径时，必须以可核实来源为准。"],
+  ["S2", "自动提醒", "格式、层级、附件、落款、日期等问题可以提示修正，但仍建议人工抽检。"],
+];
+---
+
+<section id="boundary" class="dark">
+  <div class="wrap">
+    <SectionHead
+      num="09 · Boundaries"
+      title="边界越清楚，系统才越可靠。"
+      lead="KnowFlow 不承诺替代正式审核，也不把 AI 推测写成事实。它提供的是可追踪、可审稿、可回交的工作流入口。"
+    />
+    <div>
+      {risks.map(([level, title, text]) => (
+        <div class="risk-row" data-reveal>
+          <div class="risk-badge">{level}</div>
+          <div>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

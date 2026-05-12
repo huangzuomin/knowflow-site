@@ -1,0 +1,47 @@
+---
+import SectionHead from "./SectionHead.astro";
+
+const rows = [
+  ["资料初始化", "分批处理 raw、quicknote、inbox，生成 plan 后再安全写入。"],
+  ["来源追踪", "每个 source-note 都保留 sources、质量标记和可回溯路径。"],
+  ["专题聚合", "跨 source-note 生成 topic、material、concept 和 case 页面。"],
+  ["健康检查", "检查断链、重复标题、元数据、source 引用、孤立页面和低置信度内容。"],
+];
+---
+
+<section id="steward" class="dark">
+  <div class="wrap">
+    <SectionHead
+      num="05 · Knowledge Steward"
+      title="知识库管家：让资料变成可调用的工作记忆。"
+      lead="它把 raw、quicknote、inbox 中的输入转化为 source-note、seed-card、topic-page、concept-page、case-story、material-pack，并保留来源链路。"
+    />
+    <div class="two-col">
+      <div class="diagram-panel" data-reveal>
+        <svg class="line-drawing" viewBox="0 0 800 520" preserveAspectRatio="none" aria-hidden="true">
+          <path class="line-progress" d="M100 120 C220 120 240 260 375 260 C520 260 550 120 700 120" stroke="#f3f0e8" stroke-width="1" fill="none"></path>
+          <path class="line-progress" d="M100 260 C220 260 240 260 375 260 C520 260 550 260 700 260" stroke="#f3f0e8" stroke-width="1" fill="none"></path>
+          <path class="line-progress" d="M100 400 C220 400 240 260 375 260 C520 260 550 400 700 400" stroke="#f3f0e8" stroke-width="1" fill="none"></path>
+        </svg>
+        <div class="kb-map">
+          <div class="bucket"><small>Input</small><strong>raw/</strong></div>
+          <div class="bucket out"><small>Output</small><strong>source-note</strong></div>
+          <div class="bucket"><small>Input</small><strong>quicknote/</strong></div>
+          <div class="bucket out"><small>Output</small><strong>seed-card</strong></div>
+          <div class="bucket"><small>Input</small><strong>inbox/</strong></div>
+          <div class="bucket out"><small>Output</small><strong>material-pack</strong></div>
+        </div>
+      </div>
+      <div class="workflow">
+        {rows.map(([title, text]) => (
+          <div class="workflow-row" data-reveal>
+            <div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

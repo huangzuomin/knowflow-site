@@ -1,0 +1,1091 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KnowFlow 知流 · AI 知识工作流框架</title>
+  <meta name="description" content="KnowFlow 知流是一个开源 AI 知识工作流框架，连接本地知识库、Agent Skills 与真实工作任务。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@300;400;500;700;900&family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --ink: #0b0c0d;
+      --ink-soft: #202225;
+      --paper: #f3f0e8;
+      --paper-deep: #e7e1d4;
+      --line: rgba(11, 12, 13, .18);
+      --line-dark: rgba(243, 240, 232, .18);
+      --muted: #69665d;
+      --muted-dark: #c8c1b2;
+      --accent: #17443b;
+      --accent-2: #8d2f2b;
+      --blue: #1e3557;
+      --serif: "Noto Serif SC", "Songti SC", serif;
+      --sans: "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
+      --mono: "IBM Plex Mono", ui-monospace, monospace;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    ::selection { background: var(--accent); color: var(--paper); }
+
+    .site-shell { overflow: clip; }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+      opacity: .42;
+      mix-blend-mode: multiply;
+      background-image:
+        linear-gradient(rgba(11,12,13,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(11,12,13,.025) 1px, transparent 1px);
+      background-size: 42px 42px, 42px 42px;
+    }
+
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: flex;
+      justify-content: center;
+      padding: 18px 24px;
+      pointer-events: none;
+    }
+
+    .nav-inner {
+      width: min(var(--max), 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 12px 16px;
+      border: 1px solid rgba(11, 12, 13, .14);
+      background: rgba(243, 240, 232, .82);
+      backdrop-filter: blur(18px);
+      pointer-events: auto;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: max-content;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .mark {
+      width: 22px;
+      height: 22px;
+      border: 1px solid currentColor;
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+    }
+
+    .mark::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      background:
+        linear-gradient(90deg, currentColor 1px, transparent 1px) 0 0 / 5px 5px,
+        linear-gradient(currentColor 1px, transparent 1px) 0 0 / 5px 5px;
+      border: 1px solid currentColor;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .nav-links a {
+      border-bottom: 1px solid transparent;
+      transition: color .25s ease, border-color .25s ease;
+    }
+
+    .nav-links a:hover { color: var(--ink); border-color: currentColor; }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      color: var(--paper);
+      background: var(--ink);
+      font-size: 13px;
+    }
+
+    section {
+      position: relative;
+      padding: 112px 24px;
+    }
+
+    .hero {
+      min-height: 100svh;
+      display: grid;
+      align-items: center;
+      padding-top: 116px;
+    }
+
+    .wrap {
+      width: min(var(--max), 100%);
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.3;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 26px;
+      overflow-wrap: anywhere;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: clamp(36px, 7vw, 92px);
+      align-items: center;
+    }
+
+    .hero h1 {
+      max-width: 860px;
+      font-family: var(--serif);
+      font-size: clamp(52px, 8vw, 116px);
+      font-weight: 900;
+      line-height: .98;
+      letter-spacing: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .lead {
+      max-width: 760px;
+      margin-top: 28px;
+      color: #343330;
+      font-family: var(--serif);
+      font-size: clamp(19px, 2vw, 28px);
+      line-height: 1.55;
+      overflow-wrap: anywhere;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 38px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 0 16px;
+      border: 1px solid var(--ink);
+      font-size: 14px;
+      font-weight: 500;
+      transition: transform .25s ease, background .25s ease, color .25s ease;
+    }
+
+    .button:hover { transform: translateY(-2px); }
+    .button.primary { background: var(--ink); color: var(--paper); }
+    .button.secondary { background: transparent; color: var(--ink); }
+    .button i { width: 17px; height: 17px; }
+
+    .flow-spine {
+      min-height: 550px;
+      border-left: 1px solid var(--line);
+      padding-left: 26px;
+      display: grid;
+      align-content: center;
+      gap: 20px;
+    }
+
+    .flow-node {
+      position: relative;
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .flow-node::before {
+      content: "";
+      position: absolute;
+      left: -31px;
+      top: .45em;
+      width: 9px;
+      height: 9px;
+      background: var(--paper);
+      border: 1px solid var(--ink);
+    }
+
+    .flow-node strong {
+      display: block;
+      margin-top: 7px;
+      font-family: var(--serif);
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--ink);
+    }
+
+    .statement {
+      min-height: 78svh;
+      display: grid;
+      align-items: center;
+    }
+
+    .dark {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .dark .eyebrow,
+    .dark .section-note,
+    .dark .muted { color: var(--muted-dark); }
+    .dark .section-lead { color: rgba(243, 240, 232, .78); }
+
+    .statement h2,
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(42px, 6vw, 88px);
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .statement .section-lead {
+      max-width: 720px;
+      margin-top: 30px;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      gap: 48px;
+      align-items: start;
+      margin-bottom: 64px;
+    }
+
+    .section-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-top: 14px;
+      border-top: 1px solid currentColor;
+    }
+
+    .section-lead {
+      max-width: 760px;
+      margin-top: 22px;
+      color: #3d3a34;
+      font-size: clamp(17px, 1.45vw, 21px);
+      line-height: 1.75;
+      font-weight: 300;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, .94fr) minmax(0, 1.06fr);
+      gap: clamp(28px, 5vw, 72px);
+      align-items: start;
+    }
+
+    .article-copy {
+      font-size: clamp(18px, 1.65vw, 24px);
+      line-height: 1.78;
+      font-family: var(--serif);
+      color: #252421;
+    }
+
+    .article-copy p + p { margin-top: 22px; }
+
+    .strike-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 38px;
+      font-family: var(--mono);
+      font-size: 13px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .strike-list span {
+      display: block;
+      width: fit-content;
+      text-decoration: line-through;
+      text-decoration-thickness: 1px;
+      text-decoration-color: var(--accent-2);
+    }
+
+    .quote-block {
+      border-left: 3px solid var(--accent);
+      padding-left: 28px;
+      font-family: var(--serif);
+      font-size: clamp(32px, 4.4vw, 68px);
+      font-weight: 700;
+      line-height: 1.18;
+    }
+
+    .system-chain {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+    }
+
+    .chain-item {
+      min-height: 176px;
+      padding: 22px 18px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, .16);
+    }
+
+    .chain-item .num {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+    }
+
+    .chain-item h3 {
+      margin-top: 34px;
+      font-family: var(--serif);
+      font-size: 22px;
+      line-height: 1.2;
+      font-weight: 700;
+    }
+
+    .chain-item p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .three-units {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+
+    .unit {
+      background: var(--paper);
+      min-height: 360px;
+      padding: 30px;
+      display: grid;
+      align-content: space-between;
+    }
+
+    .unit .big {
+      font-family: var(--serif);
+      font-size: clamp(48px, 7vw, 92px);
+      line-height: .9;
+      color: var(--accent);
+    }
+
+    .unit h3 {
+      font-family: var(--serif);
+      font-size: 28px;
+      line-height: 1.15;
+      margin-top: 26px;
+    }
+
+    .unit p {
+      margin-top: 18px;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 16px;
+    }
+
+    .diagram-panel {
+      border: 1px solid var(--line);
+      padding: 28px;
+      min-height: 460px;
+      background: rgba(255, 255, 255, .2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kb-map {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      height: 100%;
+    }
+
+    .bucket {
+      border: 1px solid var(--line);
+      padding: 20px;
+      min-height: 128px;
+    }
+
+    .bucket small {
+      font-family: var(--mono);
+      color: var(--muted);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .bucket strong {
+      display: block;
+      margin-top: 16px;
+      font-family: var(--serif);
+      font-size: 24px;
+    }
+
+    .bucket.out { background: rgba(23, 68, 59, .06); }
+
+    .line-drawing {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: .55;
+    }
+
+    .workflow {
+      display: grid;
+      gap: 14px;
+      counter-reset: step;
+    }
+
+    .workflow-row {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+      padding: 22px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .workflow-row::before {
+      content: counter(step, decimal-leading-zero);
+      font-family: var(--mono);
+      color: var(--accent);
+      letter-spacing: .12em;
+      font-size: 13px;
+      padding-top: 5px;
+    }
+
+    .workflow-row h3 {
+      font-family: var(--serif);
+      font-size: 25px;
+      line-height: 1.25;
+    }
+
+    .workflow-row p {
+      margin-top: 8px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .draft-pack {
+      border: 1px solid var(--line);
+      background: #faf8f2;
+      padding: 26px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .doc-line {
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      min-height: 54px;
+      border-bottom: 1px solid rgba(11, 12, 13, .1);
+    }
+
+    .doc-line:last-child { border-bottom: 0; }
+    .doc-line i { width: 18px; height: 18px; color: var(--accent); }
+    .doc-line strong { font-size: 15px; }
+    .doc-line span {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+
+    .case-grid {
+      display: grid;
+      grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr) minmax(0, .9fr);
+      gap: 1px;
+      background: var(--line);
+      border: 1px solid var(--line);
+    }
+
+    .case-col {
+      background: var(--paper);
+      padding: 28px;
+      min-height: 360px;
+    }
+
+    .case-col h3 {
+      font-family: var(--mono);
+      font-size: 13px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 34px;
+    }
+
+    .case-col p,
+    .case-col li {
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    .case-col ul {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .tag-wall {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      border: 1px solid var(--line);
+      padding: 9px 12px;
+      background: rgba(255, 255, 255, .18);
+      font-size: 14px;
+      color: #393732;
+    }
+
+    .risk-row {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
+      padding: 28px 0;
+      border-top: 1px solid var(--line-dark);
+    }
+
+    .risk-badge {
+      width: 76px;
+      height: 76px;
+      display: grid;
+      place-items: center;
+      border: 1px solid currentColor;
+      font-family: var(--serif);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--paper);
+    }
+
+    .risk-row h3 {
+      font-family: var(--serif);
+      font-size: 28px;
+      line-height: 1.2;
+    }
+
+    .risk-row p {
+      max-width: 700px;
+      margin-top: 8px;
+      color: var(--muted-dark);
+      line-height: 1.7;
+    }
+
+    .quick-start {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1px;
+      border: 1px solid var(--line);
+      background: var(--line);
+    }
+
+    .start-card {
+      background: var(--paper);
+      padding: 30px;
+      min-height: 240px;
+    }
+
+    .start-card .num {
+      font-family: var(--serif);
+      font-size: 58px;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .start-card h3 {
+      margin-top: 36px;
+      font-family: var(--serif);
+      font-size: 26px;
+    }
+
+    .start-card p {
+      margin-top: 12px;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    .final {
+      min-height: 86svh;
+      display: grid;
+      align-items: center;
+    }
+
+    .final h2 {
+      font-family: var(--serif);
+      font-size: clamp(54px, 9vw, 128px);
+      line-height: .98;
+      font-weight: 900;
+    }
+
+    .final p {
+      max-width: 760px;
+      margin-top: 30px;
+      color: rgba(243, 240, 232, .78);
+      font-family: var(--serif);
+      font-size: clamp(20px, 2.2vw, 32px);
+      line-height: 1.55;
+    }
+
+    .footer {
+      padding: 30px 24px;
+      border-top: 1px solid var(--line-dark);
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .footer .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      color: var(--muted-dark);
+      font-family: var(--mono);
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .line-progress {
+      transform-origin: left center;
+      transform: scaleX(1);
+    }
+
+    @media (max-width: 940px) {
+      .nav-links { display: none; }
+      section { padding: 86px 18px; }
+      .hero-grid,
+      .two-col,
+      .section-head {
+        grid-template-columns: 1fr;
+      }
+      .section-head { gap: 22px; margin-bottom: 42px; }
+      .flow-spine { min-height: auto; }
+      .system-chain,
+      .three-units,
+      .case-grid,
+      .quick-start {
+        grid-template-columns: 1fr;
+      }
+      .chain-item { min-height: 150px; }
+      .unit, .case-col { min-height: auto; }
+      .kb-map { grid-template-columns: 1fr; }
+      .hero h1 { font-size: clamp(38px, 9.8vw, 50px); line-height: 1.08; }
+      .statement h2,
+      .section-title { font-size: clamp(38px, 10vw, 60px); }
+      .quote-block { font-size: clamp(31px, 9vw, 48px); }
+    }
+
+    @media (max-width: 560px) {
+      .nav { padding: 12px; }
+      .brand { font-size: 11px; }
+      .nav-cta { display: none; }
+      .hero { padding-top: 96px; }
+      .hero .eyebrow { letter-spacing: .14em; font-size: 10px; }
+      .lead {
+        font-size: 16px;
+        line-height: 1.65;
+        max-width: min(100%, 320px);
+        word-break: break-all;
+      }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .button { justify-content: center; }
+      .workflow-row,
+      .risk-row {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .doc-line { grid-template-columns: 26px minmax(0, 1fr); }
+      .doc-line span { grid-column: 2; }
+      .footer .wrap { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <nav class="nav" aria-label="主导航">
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="KnowFlow 首页"><span class="mark" aria-hidden="true"></span>KnowFlow 知流</a>
+      <div class="nav-links">
+        <a href="#problem">问题</a>
+        <a href="#system">系统</a>
+        <a href="#steward">知识库管家</a>
+        <a href="#writing">政务写作</a>
+        <a href="#boundary">边界</a>
+      </div>
+      <a class="nav-cta" href="#start"><i data-lucide="arrow-right"></i>快速开始</a>
+    </div>
+  </nav>
+
+  <main id="top" class="site-shell">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow" data-reveal>Open-source AI Knowledge Workflow Framework</p>
+          <h1 data-reveal>知识库不是终点，<br>工作流才是终点。</h1>
+          <p class="lead" data-reveal>KnowFlow 知流连接本地知识库、Agent Skills 与真实工作任务。<br>把资料、经验和流程沉淀为可复用、可审计、可迭代的工作系统。</p>
+          <div class="hero-actions" data-reveal>
+            <a class="button primary" href="#problem"><i data-lucide="book-open"></i>开始阅读</a>
+            <a class="button secondary" href="#steward"><i data-lucide="network"></i>看知识库管家</a>
+          </div>
+        </div>
+        <aside class="flow-spine" aria-label="KnowFlow 流程">
+          <div class="flow-node" data-reveal>Input<strong>资料</strong></div>
+          <div class="flow-node" data-reveal>Context<strong>知识库</strong></div>
+          <div class="flow-node" data-reveal>Capability<strong>Skill</strong></div>
+          <div class="flow-node" data-reveal>Order<strong>Workflow</strong></div>
+          <div class="flow-node" data-reveal>Output<strong>交付物</strong></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="problem" class="statement dark">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>01 · The Problem</p>
+        <h2 data-reveal>你已经拥有很多资料。<br>但它们大多数没有进入工作。</h2>
+        <p class="section-lead" data-reveal>政策文件、会议纪要、调研材料、网页收藏、历史稿件和项目文档都在，但每次写汇报、做调研、起草方案，仍然像重新开始。</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap two-col">
+        <div>
+          <p class="eyebrow" data-reveal>Knowledge Saved · Work Lost</p>
+          <div class="quote-block" data-reveal>知识被保存了。<br>但工作没有被沉淀。</div>
+          <div class="strike-list" data-reveal>
+            <span>收藏网页</span>
+            <span>整理文件夹</span>
+            <span>复制提示词</span>
+            <span>临时翻历史材料</span>
+          </div>
+        </div>
+        <article class="article-copy" data-reveal>
+          <p>普通 AI 对话有一个天然缺陷：它缺少稳定的工作上下文。</p>
+          <p>它不知道你的历史材料在哪里，不知道单位口径是什么，不知道某类材料应该怎么写，也不知道一项任务应该先做什么、后做什么、最后如何检查。</p>
+          <p>这不是工作流，这是高级复制粘贴。</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="statement dark">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>02 · Core Judgment</p>
+        <h2 data-reveal>AI 时代，真正值得沉淀的不是提示词，而是工作流。</h2>
+        <p class="section-lead" data-reveal>提示词是一次性技巧。Skill 是可复用能力。Workflow 是可以生长的系统。</p>
+      </div>
+    </section>
+
+    <section id="system">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-num" data-reveal>03 · System Chain</p>
+          <div>
+            <h2 class="section-title" data-reveal>KnowFlow 从真实任务出发。</h2>
+            <p class="section-lead" data-reveal>一个真实的知识工作任务，不是一句提示词能完成的。它需要理解任务、调取资料、组织结构、生成结果、检查质量，并让每一次任务成为下一次能力升级。</p>
+          </div>
+        </div>
+        <div class="system-chain">
+          <div class="chain-item" data-reveal><span class="num">01</span><h3>真实任务</h3><p>不是抽象聊天，而是明确交付。</p></div>
+          <div class="chain-item" data-reveal><span class="num">02</span><h3>输入资料</h3><p>来自本地知识库、项目文件和历史材料。</p></div>
+          <div class="chain-item" data-reveal><span class="num">03</span><h3>调用知识</h3><p>让资料成为稳定上下文。</p></div>
+          <div class="chain-item" data-reveal><span class="num">04</span><h3>运行 Skill</h3><p>用可复用能力单元处理任务。</p></div>
+          <div class="chain-item" data-reveal><span class="num">05</span><h3>生成结果</h3><p>输出文档、简报、报告或任务清单。</p></div>
+          <div class="chain-item" data-reveal><span class="num">06</span><h3>质量检查</h3><p>检查格式、事实、口径和完整性。</p></div>
+          <div class="chain-item" data-reveal><span class="num">07</span><h3>版本迭代</h3><p>把结果沉淀回下一次工作。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-num" data-reveal>04 · Three Units</p>
+          <div>
+            <h2 class="section-title" data-reveal>三种基本单元，组成一套工作系统。</h2>
+            <p class="section-lead" data-reveal>知识库提供上下文，Skill 提供能力，Workflow 提供秩序。</p>
+          </div>
+        </div>
+        <div class="three-units">
+          <div class="unit" data-reveal><div><div class="big">01</div><h3>Knowledge Base</h3></div><p>保存的不是“资料”，而是未来工作可以调用的上下文。</p></div>
+          <div class="unit" data-reveal><div><div class="big">02</div><h3>Agent Skills</h3></div><p>不是提示词，而是定义任务边界、处理步骤和质量标准的工作说明书。</p></div>
+          <div class="unit" data-reveal><div><div class="big">03</div><h3>Workflow</h3></div><p>把多个 Skill 组织起来，形成完整任务链路。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="steward" class="dark">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-num" data-reveal>05 · Knowledge Steward</p>
+          <div>
+            <h2 class="section-title" data-reveal>知识库管家：让资料变成可调用的工作记忆。</h2>
+            <p class="section-lead" data-reveal>它把 raw、quicknote、inbox 中的输入转化为 source-note、seed-card、topic-page、concept-page、case-story、material-pack，并保留来源链路。</p>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="diagram-panel" data-reveal>
+            <svg class="line-drawing" viewBox="0 0 800 520" preserveAspectRatio="none" aria-hidden="true">
+              <path class="line-progress" d="M100 120 C220 120 240 260 375 260 C520 260 550 120 700 120" stroke="#f3f0e8" stroke-width="1" fill="none"/>
+              <path class="line-progress" d="M100 260 C220 260 240 260 375 260 C520 260 550 260 700 260" stroke="#f3f0e8" stroke-width="1" fill="none"/>
+              <path class="line-progress" d="M100 400 C220 400 240 260 375 260 C520 260 550 400 700 400" stroke="#f3f0e8" stroke-width="1" fill="none"/>
+            </svg>
+            <div class="kb-map">
+              <div class="bucket"><small>Input</small><strong>raw/</strong></div>
+              <div class="bucket out"><small>Output</small><strong>source-note</strong></div>
+              <div class="bucket"><small>Input</small><strong>quicknote/</strong></div>
+              <div class="bucket out"><small>Output</small><strong>seed-card</strong></div>
+              <div class="bucket"><small>Input</small><strong>inbox/</strong></div>
+              <div class="bucket out"><small>Output</small><strong>material-pack</strong></div>
+            </div>
+          </div>
+          <div class="workflow">
+            <div class="workflow-row" data-reveal><div><h3>资料初始化</h3><p>分批处理 raw、quicknote、inbox，生成 plan 后再安全写入。</p></div></div>
+            <div class="workflow-row" data-reveal><div><h3>来源追踪</h3><p>每个 source-note 都保留 sources、质量标记和可回溯路径。</p></div></div>
+            <div class="workflow-row" data-reveal><div><h3>专题聚合</h3><p>跨 source-note 生成 topic、material、concept 和 case 页面。</p></div></div>
+            <div class="workflow-row" data-reveal><div><h3>健康检查</h3><p>检查断链、重复标题、元数据、source 引用、孤立页面和低置信度内容。</p></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="writing">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-num" data-reveal>06 · Government Writing Skill</p>
+          <div>
+            <h2 class="section-title" data-reveal>把知识库里的材料，生成可审、可改、可追溯的机关材料草案包。</h2>
+            <p class="section-lead" data-reveal>政务写作 Skill 面向报告、请示、通知、纪要、简报、专报、讲话稿、工作方案等正式材料场景，完成文种判断、证据约束、草稿生成、审稿提示和 Word 导出。</p>
+          </div>
+        </div>
+        <div class="two-col">
+          <div class="workflow">
+            <div class="workflow-row" data-reveal><div><h3>知识库管家检索资料</h3><p>生成材料包、证据包和缺口报告。</p></div></div>
+            <div class="workflow-row" data-reveal><div><h3>政务写作 Skill 判断文种</h3><p>识别目的、读者、行文方向和风险等级。</p></div></div>
+            <div class="workflow-row" data-reveal><div><h3>生成草案包</h3><p>正文草稿、证据使用说明、审稿报告、待确认事项和归档建议一起输出。</p></div></div>
+            <div class="workflow-row" data-reveal><div><h3>导出与回交</h3><p>导出 Word 或 Markdown，再由知识库管家沉淀成稿、口径和错情。</p></div></div>
+          </div>
+          <div class="draft-pack" data-reveal>
+            <div class="doc-line"><i data-lucide="clipboard-list"></i><strong>01-task-brief</strong><span>任务简报</span></div>
+            <div class="doc-line"><i data-lucide="file-search"></i><strong>02-evidence-use-note</strong><span>证据说明</span></div>
+            <div class="doc-line"><i data-lucide="file-text"></i><strong>03-draft</strong><span>正文草稿</span></div>
+            <div class="doc-line"><i data-lucide="shield-alert"></i><strong>04-review-report</strong><span>审稿报告</span></div>
+            <div class="doc-line"><i data-lucide="list-checks"></i><strong>05-pending-confirmation</strong><span>待确认</span></div>
+            <div class="doc-line"><i data-lucide="archive"></i><strong>06-archive-suggestion</strong><span>归档建议</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-num" data-reveal>07 · Real Task</p>
+          <div>
+            <h2 class="section-title" data-reveal>从一堆材料，到一份可交付文本。</h2>
+            <p class="section-lead" data-reveal>以“从调研资料生成总体工作情况汇报”为例，AI 不被放在最后写稿，而是进入整个材料生产过程。</p>
+          </div>
+        </div>
+        <div class="case-grid">
+          <div class="case-col" data-reveal>
+            <h3>Input</h3>
+            <ul>
+              <li>中心工作安排</li>
+              <li>部门近期重点项目</li>
+              <li>历史汇报材料</li>
+              <li>调研现场记录</li>
+              <li>相关政策文件</li>
+            </ul>
+          </div>
+          <div class="case-col" data-reveal>
+            <h3>KnowFlow Workflow</h3>
+            <ul>
+              <li>识别汇报对象和调研场景</li>
+              <li>提取重点工作与关键数据</li>
+              <li>调用历史材料和固定表述</li>
+              <li>生成汇报结构并起草正文</li>
+              <li>进行格式、语气和事实校验</li>
+            </ul>
+          </div>
+          <div class="case-col" data-reveal>
+            <h3>Output</h3>
+            <p>一份结构完整、口径稳定、可继续修改的总体工作情况汇报草案，以及可供审稿的证据说明与待确认清单。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-num" data-reveal>08 · Starter Skills</p>
+          <div>
+            <h2 class="section-title" data-reveal>从这些 Skill 开始。</h2>
+            <p class="section-lead" data-reveal>先跑通一个真实任务，再让第二次任务变快。KnowFlow 的价值不在一次性配置完成，而在持续沉淀。</p>
+          </div>
+        </div>
+        <div class="tag-wall" data-reveal>
+          <span class="tag">知识库管家 Skill</span>
+          <span class="tag">政务写作 Skill</span>
+          <span class="tag">专题调研 Skill</span>
+          <span class="tag">随手记 Skill</span>
+          <span class="tag">会议纪要 Skill</span>
+          <span class="tag">定时简报 Skill</span>
+          <span class="tag">证据收集 Skill</span>
+          <span class="tag">材料包组装 Skill</span>
+          <span class="tag">健康检查 Skill</span>
+          <span class="tag">项目复盘 Skill</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="boundary" class="dark">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-num" data-reveal>09 · Boundaries</p>
+          <div>
+            <h2 class="section-title" data-reveal>边界越清楚，系统才越可靠。</h2>
+            <p class="section-lead" data-reveal>KnowFlow 不承诺替代正式审核，也不把 AI 推测写成事实。它提供的是可追踪、可审稿、可回交的工作流入口。</p>
+          </div>
+        </div>
+        <div>
+          <div class="risk-row" data-reveal><div class="risk-badge">S0</div><div><h3>阻断风险</h3><p>报告夹带请示、核心数据无来源、公开属性与保密要求冲突时，不应进入正式成稿。</p></div></div>
+          <div class="risk-row" data-reveal><div class="risk-badge">S1</div><div><h3>人工确认</h3><p>涉及政策依据、机构名称、会议结论、领导表态和统计口径时，必须以可核实来源为准。</p></div></div>
+          <div class="risk-row" data-reveal><div class="risk-badge">S2</div><div><h3>自动提醒</h3><p>格式、层级、附件、落款、日期等问题可以提示修正，但仍建议人工抽检。</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="start">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="section-num" data-reveal>10 · Quick Start</p>
+          <div>
+            <h2 class="section-title" data-reveal>从一个知识库和一个 Skill 开始。</h2>
+            <p class="section-lead" data-reveal>你不需要一次搭建完整系统。先准备一个本地知识库，选择一个真实任务，运行一个 Skill。</p>
+          </div>
+        </div>
+        <div class="quick-start">
+          <div class="start-card" data-reveal><div class="num">01</div><h3>准备本地知识库</h3><p>Obsidian、Markdown 文件或本地项目资料都可以成为起点。</p></div>
+          <div class="start-card" data-reveal><div class="num">02</div><h3>安装 Starter Skills</h3><p>从知识管家、政务写作、专题调研等基础 Skill 开始。</p></div>
+          <div class="start-card" data-reveal><div class="num">03</div><h3>运行真实任务</h3><p>完成一次从资料调用到结果输出的完整流程。</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final dark">
+      <div class="wrap">
+        <p class="eyebrow" data-reveal>Final Statement</p>
+        <h2 data-reveal>让知识不再沉睡。</h2>
+        <p data-reveal>让经验成为 Skill。让流程成为系统。让 AI 带着你的知识，按照你的方法工作。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <span>KnowFlow 知流</span>
+      <span>Open-source AI Knowledge Workflow Framework</span>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { animate, inView, stagger } from "https://cdn.jsdelivr.net/npm/motion@11.18.2/+esm";
+
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!reduce) {
+      inView("[data-reveal]", (element) => {
+        animate(
+          element,
+          { opacity: [0, 1], y: [28, 0] },
+          { duration: 0.75, easing: [0.22, 1, 0.36, 1] }
+        );
+      }, { amount: 0.22, margin: "0px 0px -10% 0px" });
+
+      inView(".system-chain", (element) => {
+        animate(
+          element.querySelectorAll(".chain-item"),
+          { opacity: [0, 1], y: [18, 0] },
+          { duration: 0.55, delay: stagger(0.07), easing: [0.22, 1, 0.36, 1] }
+        );
+      }, { amount: 0.3 });
+
+      inView(".line-drawing", (element) => {
+        animate(
+          element.querySelectorAll(".line-progress"),
+          { transform: ["scaleX(0)", "scaleX(1)"] },
+          { duration: 1.2, delay: stagger(0.15), easing: [0.22, 1, 0.36, 1] }
+        );
+      }, { amount: 0.35 });
+    } else {
+      document.querySelectorAll("[data-reveal]").forEach((el) => {
+        el.style.opacity = 1;
+        el.style.transform = "none";
+      });
+      document.querySelectorAll(".line-progress").forEach((el) => {
+        el.style.transform = "scaleX(1)";
+      });
+    }
+
+    lucide.createIcons();
+  </script>
+</body>
+</html>
